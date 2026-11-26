@@ -2,9 +2,28 @@ import React, { useEffect } from "react";
 import "./App.css";
 import AOS from "aos";
 import "aos/dist/aos.css";
+import {
+  FiAward,
+  FiBookOpen,
+  FiBriefcase,
+  FiCode,
+  FiFolder,
+  FiMail,
+  FiMic,
+  FiUser,
+} from "react-icons/fi";
 import Footer from "./components/Footer";
-import profile from "./assets/profile.jpg";
+import profile from "./assets/profile.png";
 import resume from "./assets/resume.pdf";
+
+const SectionHeading = ({ icon: Icon, children }) => (
+  <h2 className="section-heading">
+    <span className="section-heading-icon" aria-hidden="true">
+      <Icon />
+    </span>
+    <span>{children}</span>
+  </h2>
+);
 
 function App() {
 
@@ -16,20 +35,24 @@ function App() {
   }, []);
 
 
-  const reveals = document.querySelectorAll(".reveal");
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("active");
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
+    const reveals = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
 
-  reveals.forEach((el) => observer.observe(el));
+    reveals.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   const scrollTo = (id) => {
     const element = document.getElementById(id);
@@ -52,6 +75,7 @@ function App() {
   <button onClick={() => scrollTo("skills")}>Skills</button>
   <button onClick={() => scrollTo("experience")}>Experience</button>
   <button onClick={() => scrollTo("education")}>Education</button>
+  <button onClick={() => scrollTo("publications")}>Publications</button>
   <button onClick={() => scrollTo("projects")}>Projects</button>
   <button onClick={() => scrollTo("certifications")}>Certifications</button>
 
@@ -61,7 +85,7 @@ function App() {
     <div className="nav-right">
     <a
       href={resume}
-      download="Vignesh_Raj_Resume.pdf"
+      download="S.R. Vignesh_CV.pdf"
       className="nav-download-btn"
     >
       Download Resume
@@ -74,7 +98,7 @@ function App() {
         <div className="hero-container">
 
           <div className="hero-text">
-          <h1 className="reveal">Vignesh Rajkumar</h1>
+          <h1 className="reveal">Dr. S.R. Vignesh</h1>
 
 <p className="reveal delay-1">
   Assistant Professor | Programmer | IT Trainer
@@ -95,7 +119,7 @@ function App() {
       {/* ABOUT */}
       <section id="about" className="section" data-aos="fade-right">
         <div className="container card">
-          <h2>About Me</h2>
+          <SectionHeading icon={FiUser}>About Me</SectionHeading>
           <p>
       As a dedicated <strong>Computer Science educator</strong> and doctoral researcher, I am deeply passionate about demystifying complex technical ecosystems. My teaching philosophy is rooted in <strong>experiential learning</strong>—transforming theoretical abstractions into tangible, high-performance applications.
     </p>
@@ -108,7 +132,7 @@ function App() {
       {/* SKILLS */}
       <section id="skills" className="section" data-aos="zoom-in">
         <div className="container card">
-          <h2>Skills</h2>
+          <SectionHeading icon={FiCode}>Skills</SectionHeading>
 
           <h4>Programming</h4>
           <div className="skills">
@@ -142,8 +166,9 @@ function App() {
       {/* EXPERIENCE */}
       <section id="experience" className="section" data-aos="fade-left">
         <div className="container">
-          <h2>Experience</h2>
+          <SectionHeading icon={FiBriefcase}>Experience</SectionHeading>
 
+          <div className="content-grid experience-grid">
           <div className="card">
             <h3>Assistant Professor (2023 - Present)</h3>
             <p>SRM Institute of Science and Technology</p>
@@ -173,17 +198,18 @@ function App() {
               <li>Conducted workshops in engineering colleges</li>
             </ul>
           </div>
-
+          </div>
         </div>
       </section>
 
       {/* EDUCATION */}
       <section id="education" className="section" data-aos="flip-up">
         <div className="container">
-          <h2>Education</h2>
+          <SectionHeading icon={FiBookOpen}>Education</SectionHeading>
 
+          <div className="content-grid education-grid">
           <div className="card">
-            <h3>Ph.D (Pursuing)</h3>
+            <h3>Ph.D - Completed</h3>
             <p>SRM Institute of Science and Technology- Kattankulathur, Chennai</p>
           </div>
 
@@ -201,15 +227,50 @@ function App() {
             <h3>Diploma in Information Technology</h3>
             <p>Periyar Centenary Polytechnic College, Thanjavur</p>
           </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="publications" className="section" data-aos="fade-up">
+        <div className="container">
+          <div className="scholarly-grid">
+            <div>
+              <SectionHeading icon={FiBookOpen}>Publications</SectionHeading>
+              <div className="card">
+                <ul>
+                  <li>Underwater energy harvesting model for agricultural applications using stochastic network calculus</li>
+                  <li>Energy harvesting using stochastic network calculus for monitoring underwater tunneling applications</li>
+                  <li>Improve Energy Harvesting Rate of Sensor Nodes Using Stochastic Network Calculus for Aquatic Applications</li>
+                  <li>Energy harvesting-based routing for prolonging sensor node lifespan in underwater networks using stochastic network calculus</li>
+                  <li>Stochastic network calculus-based energy harvesting model for underwater agriculture</li>
+                  <li>Increasing Energy Harvesting Rates for Underwater Wireless Sensor Networks Using Stochastic Network Calculus</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+              <SectionHeading icon={FiMic}>Conference Papers</SectionHeading>
+              <div className="card">
+                <ul>
+                  <li>Analysis on energy harvesting techniques for underwater wireless sensor networks</li>
+                  <li>Implementation of routing protocol in underwater sensor networks for energy harvesting</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p className="scholar-link">
+            <a href="https://scholar.google.co.in/citations?user=7GtoFGAAAAAJ" target="_blank" rel="noreferrer">
+              View Google Scholar profile
+            </a>
+          </p>
         </div>
       </section>
 
       <section id="projects" className="section apple-section" data-aos="fade-up">
   <div className="container">
 
-    <h2 className="apple-title">Projects</h2>
+    <SectionHeading icon={FiFolder}>Projects</SectionHeading>
 
-    <div className="apple-stack">
+    <div className="apple-stack projects-grid">
 
       <div className="card apple-card">
         <div className="apple-card-header">
@@ -261,7 +322,7 @@ function App() {
       <div className="card apple-card research-card">
   <div className="apple-card-header">
     <h3>Research Work</h3>
-    <span className="apple-badge badge-live">Ongoing</span>
+    <span className="apple-badge badge-live">Completed</span>
   </div>
 
   <p className="apple-highlight">
@@ -284,25 +345,49 @@ function App() {
 <section id="certifications" className="section apple-section" data-aos="fade-up">
   <div className="container">
 
-    <h2 className="apple-title">Certifications & Workshops</h2>
+    <SectionHeading icon={FiAward}>Faculty Development Programs, Certifications & Workshops</SectionHeading>
 
-    <div className="card apple-card apple-list-card">
+    <div className="apple-stack credential-grid">
+      <div className="card apple-card apple-list-card">
+        <div className="apple-card-header">
+          <h3>Faculty Development Programs</h3>
+          <span className="apple-badge">FDP</span>
+        </div>
+        <ul className="apple-list spaced">
+          <li>No faculty development programs listed</li>
+        </ul>
+      </div>
 
-      <ul className="apple-list spaced">
-        <li>
-          Completed <strong>Core Java</strong> and 
-          <strong> Routing & Switching Server</strong> at Livewire
-        </li>
+      <div className="card apple-card apple-list-card">
+        <div className="apple-card-header">
+          <h3>Certifications</h3>
+          <span className="apple-badge">Certified</span>
+        </div>
+        <ul className="apple-list spaced">
+          <li>
+            Completed <strong>Core Java</strong> and
+            <strong> Routing & Switching Server</strong> at Livewire
+          </li>
+        </ul>
+      </div>
 
-        <li>
-          Workshop on <strong>Android, Windows Phone 8, Blackberry, Nokia App Development</strong>
-        </li>
-
-        <li>
-          Workshop on <strong>Big Data</strong> by DataMits Software Pvt. Ltd.
-        </li>
-      </ul>
-
+      <div className="card apple-card apple-list-card">
+        <div className="apple-card-header">
+          <h3>Workshops</h3>
+          <span className="apple-badge">Attended</span>
+        </div>
+        <ul className="apple-list spaced">
+          <li>
+            Participated in a <strong>2-Day Online Workshop on Generative AI: From Fundamentals to Real-World Applications</strong>, organized by the Department of Computer Technology – UG, Kongu Engineering College (Autonomous)
+          </li>
+          <li>
+            Workshop on <strong>Android, Windows Phone 8, Blackberry, Nokia App Development</strong>
+          </li>
+          <li>
+            Workshop on <strong>Big Data</strong> by DataMits Software Pvt. Ltd.
+          </li>
+        </ul>
+      </div>
     </div>
 
   </div>
@@ -311,7 +396,7 @@ function App() {
       {/* CONTACT */}
       <section id="contact" className="section" data-aos="fade-up">
         <div className="container card">
-          <h2>Contact</h2>
+          <SectionHeading icon={FiMail}>Contact</SectionHeading>
 
           <div className="contact-grid">
             <div>

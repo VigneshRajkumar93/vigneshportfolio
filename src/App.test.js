@@ -1,8 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders the academic portfolio and its main sections', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(screen.getByRole('heading', { name: 'Dr. S.R. Vignesh' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Publications' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Conference Papers' })).toBeInTheDocument();
+  expect(screen.getByText('Analysis on energy harvesting techniques for underwater wireless sensor networks')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Publications' })).toBeInTheDocument();
 });
