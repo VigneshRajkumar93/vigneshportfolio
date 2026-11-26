@@ -98,7 +98,7 @@ function App() {
         <div className="hero-container">
 
           <div className="hero-text">
-          <h1 className="reveal">Dr. S.R. Vignesh</h1>
+          <h1 className="reveal">Dr S R Vignesh</h1>
 
 <p className="reveal delay-1">
   Assistant Professor | Programmer | IT Trainer
